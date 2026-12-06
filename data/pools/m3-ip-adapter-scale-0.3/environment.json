@@ -1,0 +1,7 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "torch": "2.14.1+cu130",
+  "diffusers": "0.40.0"
+}

@@ -1,0 +1,11 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "torch": "2.14.1+cu130",
+  "diffusers": "0.40.0",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "model_cpu_offload": true,
+  "attention_slicing": true
+}

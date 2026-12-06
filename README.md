@@ -160,19 +160,80 @@ Generated images, manifests, settings, and contact sheets in `data/pools/` are i
 
 **Execution status (2026-11-07):** all four Stable Diffusion 1.5 pools were generated in `data/pools`: 110 attempts each, 439 usable images and one safety-blocked attempt, with no generation errors. Five paired validation splits selected `m2-guidance-2` (87.00% mean Egyptian Mau recall and 87.93% macro-F1); its contact sheet was also reviewed. On the held-out test splits, this pool scored 83.33% ± 4.08% Mau recall and 86.81% ± 1.19% macro-F1, versus 62.67% ± 9.25% and 84.13% ± 1.59% for the matched real-only baseline. These are results for this repository's frozen ResNet-18 and logistic-regression protocol, not the template's EfficientNet workflow. Detailed metrics, paired comparisons, and plots are in the local, Git-ignored `results/meeting2/` directory; see [`report.md`](report.md#meeting-2-status-realizacji) for the summary and limitations.
 
-## Recorded results
+## Meeting 3 — Generating from Training Photos
 
-Mean test performance across the three recorded iterations:
+Meeting 3 explores image-conditioned generation from 15 Egyptian Mau training photos using two modes: image-to-image and IP-Adapter. The experiment sweeps four image-to-image strengths (0.3, 0.5, 0.7, 0.9) and four IP-Adapter scales (0.3, 0.5, 0.7, 1.0). Each pool has 60 attempts, with its source photo paired with each generated image in the contact sheet.
 
-| Condition | Egyptian Mau recall | Macro-F1 |
-| --- | ---: | ---: |
-| Imbalanced baseline | 67.78% | 84.25% |
-| Oversampling | 72.22% | 84.83% |
-| Augmentation | 78.89% | 85.95% |
+`meeting3_colab.py` prepares a verified training-photo bundle and generates the pools in a GPU notebook. Pool settings, source identities, seeds, generation status, and contact sheets are stored under `data/pools/m3-*`. The visual assessment and experiment results are documented separately in [`report.md`](report.md#meeting-3-status-realizacji).
 
-Augmentation improved minority-class recall relative to the baseline in all three iterations. The mean improvement was 11.11 percentage points, accompanied by a 1.70-point increase in macro-F1. Relative to oversampling, augmentation improved mean recall by 6.67 points.
+Colab does not automatically see files from your computer: mounting Drive exposes only files already stored there. The simplest setup is to copy the whole repository folder to `MyDrive/pets_project`. In particular, keep the evaluator and its inputs in this layout:
 
-These results apply to the chosen data subset, transformations, and model. Each test split contains only 30 minority-class images, and test sets may overlap across iterations. Three repeated holdouts do not support strong claims of statistical significance or guarantee improvements in other settings.
+```text
+MyDrive/
+└── pets_project/
+    ├── meeting3_eval.py
+    ├── meeting2.py
+    ├── features.npz
+    └── data/
+        ├── selection.csv
+        └── pools/
+            ├── m2-guidance-2/
+            ├── m3-img2img-strength-0.3/
+            ├── m3-img2img-strength-0.5/
+            ├── m3-img2img-strength-0.7/
+            ├── m3-img2img-strength-0.9/
+            ├── m3-ip-adapter-scale-0.3/
+            ├── m3-ip-adapter-scale-0.5/
+            ├── m3-ip-adapter-scale-0.7/
+            └── m3-ip-adapter-scale-1.0/
+```
+
+Keep each pool's images, `manifest.jsonl`, and `settings.json` together in its folder. In Colab, mount Drive and change to the project folder before running commands. The metadata check does not extract features or train models:
+
+```text
+from google.colab import drive
+drive.mount('/content/drive')
+%cd /content/drive/MyDrive/pets_project
+!python meeting3_eval.py validate --pools-dir data/pools
+```
+
+After the metadata check succeeds, run feature extraction and the validation sweep in a GPU runtime:
+
+```text
+!python meeting3_eval.py train --pools-dir data/pools --device cuda
+```
+
+All 15 generation-source photos are pinned to the training set in each of five paired splits. The validation sweep compares all Meeting 3 pools with the real-only baseline and `m2-guidance-2`; review `results/meeting3/validation/validation_summary.csv` before selecting one pool from each Meeting 3 mode. Only then run `meeting3_eval.py test` with those two selected pool names and their validation-based rationales. The test command records the selection and refuses a different follow-up selection. Feature extraction and model training require GPU; the metadata validation command does not.
+
+## Meeting 4 — Inpainting and Outpainting
+
+Meeting 4 edits the surroundings of the same 15 fixed Egyptian Mau training photos used in Meeting 3. `meeting4_colab.py` obtains Oxford-IIIT Pet trimaps and creates four pools: one inpaint pool with a single living-room prompt, one cycling among three scene prompts, and outpaint pools at scales 1.5 and 2.0. Inpainting masks only the Oxford background label; the cat and annotated fur boundary are copied unchanged from the source. Sources with no annotated pet pixels are excluded from inpainting and recorded; the per-source attempt count is increased as needed to retain at least the 55-image training budget. Outpainting preserves the complete source photo in the center. Contact sheets show the input, editable area in red, and output.
+
+Run the workflow in Colab with a GPU runtime. Copy the project to `MyDrive/pets_project` first; it must include `data/selected`, `data/selection.csv`, `features.npz`, and the completed Meeting 2 and 3 pools. The annotation archive is downloaded into the ignored `cache/` directory when needed.
+
+```text
+from google.colab import drive
+drive.mount('/content/drive')
+%cd /content/drive/MyDrive/pets_project
+!pip install -r requirements-meeting2.txt
+!python meeting4_colab.py prepare --pools-dir data/pools
+!python meeting4_colab.py generate --pools-dir data/pools --output-dir data/pools --mode all --device cuda
+```
+
+Inspect every contact sheet for background artifacts, duplicated animals, frames, or other failures. Then validate metadata and run the five-seed GPU validation:
+
+```text
+!python meeting4_eval.py validate --pools-dir data/pools
+!python meeting4_eval.py train --pools-dir data/pools --device cuda
+```
+
+Validation compares every Meeting 4 pool with the real-only baseline, selected `m2-guidance-2`, and the two Meeting 3 pools selected for testing. All 15 source photos remain in training in every paired split, and each synthetic condition contributes 55 images. The validation summary and prompt frequencies are saved under `results/meeting4/validation/`. Review both those metrics and the contact sheets, then select one inpaint pool and one outpaint pool for the held-out test:
+
+```text
+!python meeting4_eval.py test --pools-dir data/pools --device cuda --inpaint-pool m4-inpaint-multiple --outpaint-pool m4-outpaint-1.5 --reason-inpaint "Validation and contact-sheet rationale." --reason-outpaint "Validation and contact-sheet rationale."
+```
+
+The test command records the pre-test choices and refuses a different selection or a repeat test. Its outputs are saved under `results/meeting4/test/`. The selected prior-method comparisons and Meeting 1 results are interpreted alongside Meeting 4 in `report.md`; the Meeting 1 values come from the earlier experiment and are not recomputed on the Meeting 4 splits.
 
 ## Project structure
 
@@ -180,6 +241,10 @@ These results apply to the chosen data subset, transformations, and model. Each 
 | --- | --- |
 | `main.py` | Run the experiment, generate the report, and audit results in sequence |
 | `meeting2.py` | Generate Meeting 2 pools, train validation comparisons, and test a selected pool |
+| `meeting3_colab.py` | Prepare training-only source photos and generate Meeting 3 pools in Colab |
+| `meeting3_eval.py` | Validate Meeting 3 inputs, compare pools, and test selected settings |
+| `meeting4_colab.py` | Prepare Oxford trimaps and generate Meeting 4 pools in Colab |
+| `meeting4_eval.py` | Validate Meeting 4 pools, compare settings, and test selected pools |
 | `experiment.py` | Data selection, splits, augmentation, feature extraction, training, and evaluation |
 | `make_report.py` | Report, summary statistics, and comparison figure generation |
 | `audit_results.py` | Independent checks of saved predictions, metrics, and training observations |

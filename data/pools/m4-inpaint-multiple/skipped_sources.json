@@ -1,0 +1,12 @@
+[
+  {
+    "source_id": "Egyptian_Mau_145",
+    "reason": "trimap contains no foreground or fur-boundary pixels",
+    "trimap_sha256": "168c09897d4cbc19b3b96f73c4c24ae598e1710a2732a2a8e5d456fc1f5eb082"
+  },
+  {
+    "source_id": "Egyptian_Mau_167",
+    "reason": "trimap contains no foreground or fur-boundary pixels",
+    "trimap_sha256": "1225c7069ac11477f892012cec55c9ce267c370a17df247ee63610029fc002a7"
+  }
+]
