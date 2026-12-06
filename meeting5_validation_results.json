@@ -1,0 +1,1097 @@
+{
+  "format_version": 1,
+  "provenance": "Imported from the existing per-seed validation outputs for Meetings 1\u20134.",
+  "records": [
+    {
+      "study": "meeting1",
+      "condition": "baseline",
+      "seed": 1729,
+      "mau_recall": 0.55,
+      "macro_f1": 0.8673784896105179,
+      "accuracy": 0.86875,
+      "n_train": 510
+    },
+    {
+      "study": "meeting1",
+      "condition": "oversampling",
+      "seed": 1729,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8742751312458954,
+      "accuracy": 0.875,
+      "n_train": 560
+    },
+    {
+      "study": "meeting1",
+      "condition": "augmentation",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8758319846915873,
+      "accuracy": 0.875,
+      "n_train": 560
+    },
+    {
+      "study": "meeting1",
+      "condition": "baseline",
+      "seed": 2718,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8449878260709618,
+      "accuracy": 0.84375,
+      "n_train": 510
+    },
+    {
+      "study": "meeting1",
+      "condition": "oversampling",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8514527308734625,
+      "accuracy": 0.85,
+      "n_train": 560
+    },
+    {
+      "study": "meeting1",
+      "condition": "augmentation",
+      "seed": 2718,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8636071005374599,
+      "accuracy": 0.8625,
+      "n_train": 560
+    },
+    {
+      "study": "meeting1",
+      "condition": "baseline",
+      "seed": 31415,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8917995531013114,
+      "accuracy": 0.89375,
+      "n_train": 510
+    },
+    {
+      "study": "meeting1",
+      "condition": "oversampling",
+      "seed": 31415,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8846377860711234,
+      "accuracy": 0.8875,
+      "n_train": 560
+    },
+    {
+      "study": "meeting1",
+      "condition": "augmentation",
+      "seed": 31415,
+      "mau_recall": 0.85,
+      "macro_f1": 0.8908341150719199,
+      "accuracy": 0.89375,
+      "n_train": 560
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 1729,
+      "mau_recall": 0.55,
+      "macro_f1": 0.8673784896105179,
+      "accuracy": 0.86875
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 2718,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8449878260709618,
+      "accuracy": 0.84375
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 31415,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8917995531013114,
+      "accuracy": 0.89375
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 16180,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8814199131810323,
+      "accuracy": 0.88125
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 57721,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8629713782152806,
+      "accuracy": 0.8625
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-base",
+      "seed": 1729,
+      "mau_recall": 0.55,
+      "macro_f1": 0.8616030411332547,
+      "accuracy": 0.8625
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-base",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8451395995603312,
+      "accuracy": 0.84375
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-base",
+      "seed": 31415,
+      "mau_recall": 0.85,
+      "macro_f1": 0.8909283522301106,
+      "accuracy": 0.89375
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-base",
+      "seed": 16180,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8750696458013532,
+      "accuracy": 0.875
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-base",
+      "seed": 57721,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8566251341300886,
+      "accuracy": 0.85625
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 1729,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8892349388677419,
+      "accuracy": 0.8875
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 2718,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8620139114202015,
+      "accuracy": 0.8625
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 31415,
+      "mau_recall": 0.85,
+      "macro_f1": 0.8842937550254624,
+      "accuracy": 0.8875
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 16180,
+      "mau_recall": 0.85,
+      "macro_f1": 0.8811874609130707,
+      "accuracy": 0.88125
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 57721,
+      "mau_recall": 0.95,
+      "macro_f1": 0.8799412066180359,
+      "accuracy": 0.88125
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-15",
+      "seed": 1729,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8545943987014271,
+      "accuracy": 0.85625
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-15",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8322001022857957,
+      "accuracy": 0.83125
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-15",
+      "seed": 31415,
+      "mau_recall": 0.85,
+      "macro_f1": 0.8837959326660905,
+      "accuracy": 0.8875
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-15",
+      "seed": 16180,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8687242147466198,
+      "accuracy": 0.86875
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-15",
+      "seed": 57721,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8497436852855753,
+      "accuracy": 0.85
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-steps-10",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8750173784994068,
+      "accuracy": 0.875
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-steps-10",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8451395995603312,
+      "accuracy": 0.84375
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-steps-10",
+      "seed": 31415,
+      "mau_recall": 0.85,
+      "macro_f1": 0.8837959326660905,
+      "accuracy": 0.8875
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-steps-10",
+      "seed": 16180,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8750696458013532,
+      "accuracy": 0.875
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-steps-10",
+      "seed": 57721,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8628227355482782,
+      "accuracy": 0.8625
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.863959873504167,
+      "accuracy": 0.8625,
+      "n_train": 510
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 1729,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8389108755363569,
+      "accuracy": 0.8375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8511073235773137,
+      "accuracy": 0.85,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.5",
+      "seed": 1729,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8452242648667074,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.7",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8461123699109969,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.9",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8514879442291258,
+      "accuracy": 0.85,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.3",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.845174581994711,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.5",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8511073235773137,
+      "accuracy": 0.85,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 1729,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8579291844232264,
+      "accuracy": 0.85625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-1.0",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.845174581994711,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8437199188501663,
+      "accuracy": 0.84375,
+      "n_train": 510
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 2718,
+      "mau_recall": 0.75,
+      "macro_f1": 0.84450669944091,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8568297404706262,
+      "accuracy": 0.85625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.5",
+      "seed": 2718,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8441313277722136,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.7",
+      "seed": 2718,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8493527493046107,
+      "accuracy": 0.85,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.9",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8375771118829592,
+      "accuracy": 0.8375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.3",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8317285904856574,
+      "accuracy": 0.83125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.5",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8437199188501663,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8509812190733244,
+      "accuracy": 0.85,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-1.0",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8378713974528644,
+      "accuracy": 0.8375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 31415,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8262223975341861,
+      "accuracy": 0.83125,
+      "n_train": 510
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 31415,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8526817743316608,
+      "accuracy": 0.85625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8240597510990939,
+      "accuracy": 0.83125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.5",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8391231742507523,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.7",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8391231742507523,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.9",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8240597510990939,
+      "accuracy": 0.83125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.3",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8316735253537351,
+      "accuracy": 0.8375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.5",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8240597510990939,
+      "accuracy": 0.83125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8316735253537351,
+      "accuracy": 0.8375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-1.0",
+      "seed": 31415,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8180714118368253,
+      "accuracy": 0.825,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 16180,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8944143014666122,
+      "accuracy": 0.89375,
+      "n_train": 510
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 16180,
+      "mau_recall": 0.85,
+      "macro_f1": 0.8939787613969257,
+      "accuracy": 0.89375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 16180,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8944143014666122,
+      "accuracy": 0.89375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.5",
+      "seed": 16180,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8877726974565869,
+      "accuracy": 0.8875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.7",
+      "seed": 16180,
+      "mau_recall": 0.7,
+      "macro_f1": 0.875402757455068,
+      "accuracy": 0.875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.9",
+      "seed": 16180,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8877726974565869,
+      "accuracy": 0.8875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.3",
+      "seed": 16180,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8880290200813308,
+      "accuracy": 0.8875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.5",
+      "seed": 16180,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8816460514890598,
+      "accuracy": 0.88125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 16180,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8942167617341886,
+      "accuracy": 0.89375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-1.0",
+      "seed": 16180,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8687917337566933,
+      "accuracy": 0.86875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 57721,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8130625949742332,
+      "accuracy": 0.81875,
+      "n_train": 510
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 57721,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8403479181783955,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 57721,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8211110756168896,
+      "accuracy": 0.825,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.5",
+      "seed": 57721,
+      "mau_recall": 0.55,
+      "macro_f1": 0.8077980961405764,
+      "accuracy": 0.8125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.7",
+      "seed": 57721,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8151899029806007,
+      "accuracy": 0.81875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.9",
+      "seed": 57721,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8141318765553771,
+      "accuracy": 0.81875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.3",
+      "seed": 57721,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8276048077329667,
+      "accuracy": 0.83125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.5",
+      "seed": 57721,
+      "mau_recall": 0.55,
+      "macro_f1": 0.8075990966615967,
+      "accuracy": 0.8125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 57721,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8271193862916629,
+      "accuracy": 0.83125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-1.0",
+      "seed": 57721,
+      "mau_recall": 0.55,
+      "macro_f1": 0.8149057539682539,
+      "accuracy": 0.81875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.863959873504167,
+      "accuracy": 0.8625,
+      "n_train": 510
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 1729,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8389108755363569,
+      "accuracy": 0.8375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 1729,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8511073235773137,
+      "accuracy": 0.85,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 1729,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8579291844232264,
+      "accuracy": 0.85625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-single",
+      "seed": 1729,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8767936240256522,
+      "accuracy": 0.875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 1729,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8767936240256522,
+      "accuracy": 0.875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-1.5",
+      "seed": 1729,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8704530443155073,
+      "accuracy": 0.86875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 1729,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8572860482680765,
+      "accuracy": 0.85625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8437199188501663,
+      "accuracy": 0.84375,
+      "n_train": 510
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 2718,
+      "mau_recall": 0.75,
+      "macro_f1": 0.84450669944091,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8568297404706262,
+      "accuracy": 0.85625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8509812190733244,
+      "accuracy": 0.85,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-single",
+      "seed": 2718,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8441313277722136,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8437199188501663,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-1.5",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8627893804241686,
+      "accuracy": 0.8625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 2718,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8627893804241686,
+      "accuracy": 0.8625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 31415,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8262223975341861,
+      "accuracy": 0.83125,
+      "n_train": 510
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 31415,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8526817743316608,
+      "accuracy": 0.85625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8240597510990939,
+      "accuracy": 0.83125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8316735253537351,
+      "accuracy": 0.8375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-single",
+      "seed": 31415,
+      "mau_recall": 0.6,
+      "macro_f1": 0.81172077184835,
+      "accuracy": 0.81875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 31415,
+      "mau_recall": 0.6,
+      "macro_f1": 0.81172077184835,
+      "accuracy": 0.81875,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-1.5",
+      "seed": 31415,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8179517208424569,
+      "accuracy": 0.825,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8316245253899388,
+      "accuracy": 0.8375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 16180,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8944143014666122,
+      "accuracy": 0.89375,
+      "n_train": 510
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 16180,
+      "mau_recall": 0.85,
+      "macro_f1": 0.8939787613969257,
+      "accuracy": 0.89375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 16180,
+      "mau_recall": 0.75,
+      "macro_f1": 0.8944143014666122,
+      "accuracy": 0.89375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 16180,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8942167617341886,
+      "accuracy": 0.89375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-single",
+      "seed": 16180,
+      "mau_recall": 0.8,
+      "macro_f1": 0.9006552827075933,
+      "accuracy": 0.9,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 16180,
+      "mau_recall": 0.85,
+      "macro_f1": 0.9067874719793174,
+      "accuracy": 0.90625,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-1.5",
+      "seed": 16180,
+      "mau_recall": 0.8,
+      "macro_f1": 0.9006552827075933,
+      "accuracy": 0.9,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 16180,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8942167617341886,
+      "accuracy": 0.89375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 57721,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8130625949742332,
+      "accuracy": 0.81875,
+      "n_train": 510
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 57721,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8403479181783955,
+      "accuracy": 0.84375,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 57721,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8211110756168896,
+      "accuracy": 0.825,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 57721,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8271193862916629,
+      "accuracy": 0.83125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-single",
+      "seed": 57721,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8066255359055952,
+      "accuracy": 0.8125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 57721,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8066255359055952,
+      "accuracy": 0.8125,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-1.5",
+      "seed": 57721,
+      "mau_recall": 0.65,
+      "macro_f1": 0.8220449181461493,
+      "accuracy": 0.825,
+      "n_train": 565
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 57721,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8345418249641015,
+      "accuracy": 0.8375,
+      "n_train": 565
+    }
+  ]
+}

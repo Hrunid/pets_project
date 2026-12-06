@@ -1,0 +1,494 @@
+{
+  "format_version": 1,
+  "provenance": {
+    "meeting1": "Imported from results/metrics.csv test rows.",
+    "meeting2": "Imported from results/meeting2/test-results.json.",
+    "meeting3": "Imported from results/meeting3/test/test_metrics.csv.",
+    "meeting4": "Imported from results/meeting4/test/test_metrics.csv."
+  },
+  "records": [
+    {
+      "study": "meeting1",
+      "condition": "baseline",
+      "seed": 1729,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8466588144995852
+    },
+    {
+      "study": "meeting1",
+      "condition": "oversampling",
+      "seed": 1729,
+      "mau_recall": 0.7333333333333333,
+      "macro_f1": 0.8509246875154582
+    },
+    {
+      "study": "meeting1",
+      "condition": "augmentation",
+      "seed": 1729,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8597394190266052
+    },
+    {
+      "study": "meeting1",
+      "condition": "baseline",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8186314759276141
+    },
+    {
+      "study": "meeting1",
+      "condition": "oversampling",
+      "seed": 2718,
+      "mau_recall": 0.6333333333333333,
+      "macro_f1": 0.8231025883162315
+    },
+    {
+      "study": "meeting1",
+      "condition": "augmentation",
+      "seed": 2718,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.8440725221966132
+    },
+    {
+      "study": "meeting1",
+      "condition": "baseline",
+      "seed": 31415,
+      "mau_recall": 0.7333333333333333,
+      "macro_f1": 0.8622287457918884
+    },
+    {
+      "study": "meeting1",
+      "condition": "oversampling",
+      "seed": 31415,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8707575828754492
+    },
+    {
+      "study": "meeting1",
+      "condition": "augmentation",
+      "seed": 31415,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8748006052652458
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 1729,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8466588144995852
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 2718,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8186314759276141
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 31415,
+      "mau_recall": 0.7333333333333333,
+      "macro_f1": 0.8622287457918884
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 16180,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8431166122720939
+    },
+    {
+      "study": "meeting2",
+      "condition": "baseline",
+      "seed": 57721,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8359713659183046
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 1729,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8635836845669342
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 2718,
+      "mau_recall": 0.8333333333333334,
+      "macro_f1": 0.855736625389358
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 31415,
+      "mau_recall": 0.8333333333333334,
+      "macro_f1": 0.8701224554759346
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 16180,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8872546944580842
+    },
+    {
+      "study": "meeting2",
+      "condition": "m2-guidance-2",
+      "seed": 57721,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8635532324996236
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 1729,
+      "mau_recall": 0.5333333333333333,
+      "macro_f1": 0.8151971708962366
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 1729,
+      "mau_recall": 0.8333333333333334,
+      "macro_f1": 0.8433399047883893
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 1729,
+      "mau_recall": 0.5666666666666667,
+      "macro_f1": 0.8163785195460285
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 1729,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8209458682246303
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 2718,
+      "mau_recall": 0.7333333333333333,
+      "macro_f1": 0.8479067567188103
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 2718,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8730063154595781
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 2718,
+      "mau_recall": 0.8333333333333334,
+      "macro_f1": 0.8517787157846837
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 2718,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.8432591679927901
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8461254280847073
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 31415,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8660252217804507
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 31415,
+      "mau_recall": 0.8333333333333334,
+      "macro_f1": 0.8578505217880847
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 31415,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.8504048518110858
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 16180,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8427279254719695
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 16180,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8745149664098087
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 16180,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8610688862101535
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 16180,
+      "mau_recall": 0.5666666666666667,
+      "macro_f1": 0.8552546600276083
+    },
+    {
+      "study": "meeting3",
+      "condition": "baseline",
+      "seed": 57721,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8478092209651392
+    },
+    {
+      "study": "meeting3",
+      "condition": "m2-guidance-2",
+      "seed": 57721,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8641801483948671
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 57721,
+      "mau_recall": 0.7333333333333333,
+      "macro_f1": 0.8480591405323787
+    },
+    {
+      "study": "meeting3",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 57721,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.844236103870359
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 1729,
+      "mau_recall": 0.5333333333333333,
+      "macro_f1": 0.8151971708962366
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 1729,
+      "mau_recall": 0.8333333333333334,
+      "macro_f1": 0.8433399047883893
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 1729,
+      "mau_recall": 0.5666666666666667,
+      "macro_f1": 0.8163785195460285
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 1729,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8209458682246303
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 1729,
+      "mau_recall": 0.5333333333333333,
+      "macro_f1": 0.8117171767480398
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 1729,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8209458682246303
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 2718,
+      "mau_recall": 0.7333333333333333,
+      "macro_f1": 0.8479067567188103
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 2718,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8730063154595781
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 2718,
+      "mau_recall": 0.8333333333333334,
+      "macro_f1": 0.8517787157846837
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 2718,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.8432591679927901
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 2718,
+      "mau_recall": 0.8,
+      "macro_f1": 0.8480149680516217
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 2718,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.8520596631247856
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 31415,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8461254280847073
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 31415,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8660252217804507
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 31415,
+      "mau_recall": 0.8333333333333334,
+      "macro_f1": 0.8578505217880847
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 31415,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.8504048518110858
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 31415,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.8499368874351363
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 31415,
+      "mau_recall": 0.6666666666666666,
+      "macro_f1": 0.8248400294555586
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 16180,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8427279254719695
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 16180,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8745149664098087
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 16180,
+      "mau_recall": 0.6,
+      "macro_f1": 0.8610688862101535
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 16180,
+      "mau_recall": 0.5666666666666667,
+      "macro_f1": 0.8552546600276083
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 16180,
+      "mau_recall": 0.5,
+      "macro_f1": 0.8424493442624905
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 16180,
+      "mau_recall": 0.5333333333333333,
+      "macro_f1": 0.8434851240248589
+    },
+    {
+      "study": "meeting4",
+      "condition": "baseline",
+      "seed": 57721,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8478092209651392
+    },
+    {
+      "study": "meeting4",
+      "condition": "m2-guidance-2",
+      "seed": 57721,
+      "mau_recall": 0.9,
+      "macro_f1": 0.8641801483948671
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-img2img-strength-0.3",
+      "seed": 57721,
+      "mau_recall": 0.7333333333333333,
+      "macro_f1": 0.8480591405323787
+    },
+    {
+      "study": "meeting4",
+      "condition": "m3-ip-adapter-scale-0.7",
+      "seed": 57721,
+      "mau_recall": 0.7666666666666667,
+      "macro_f1": 0.844236103870359
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-inpaint-multiple",
+      "seed": 57721,
+      "mau_recall": 0.7333333333333333,
+      "macro_f1": 0.8480591405323787
+    },
+    {
+      "study": "meeting4",
+      "condition": "m4-outpaint-2.0",
+      "seed": 57721,
+      "mau_recall": 0.7,
+      "macro_f1": 0.8436535680347009
+    }
+  ]
+}

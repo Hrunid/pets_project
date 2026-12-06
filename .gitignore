@@ -22,5 +22,6 @@ Thumbs.db
 data/*
 !data/pools/
 !data/pools/**
+data/pools/*/images/
 results/
 manifests/

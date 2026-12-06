@@ -235,6 +235,16 @@ Validation compares every Meeting 4 pool with the real-only baseline, selected `
 
 The test command records the pre-test choices and refuses a different selection or a repeat test. Its outputs are saved under `results/meeting4/test/`. The selected prior-method comparisons and Meeting 1 results are interpreted alongside Meeting 4 in `report.md`; the Meeting 1 values come from the earlier experiment and are not recomputed on the Meeting 4 splits.
 
+## Meeting 5 — Final Comparison
+
+The final course comparison uses the existing test results from Meetings 1–4; no new model training or GPU run is needed. From the project root, run:
+
+```text
+python meeting5.py
+```
+
+This writes `final_comparison.csv`, `generation_costs.csv`, and `final_comparison.png`. The final comparison, recommendation, validation-versus-test discussion, costs, and provenance are in [`EXPERIMENTS.md`](EXPERIMENTS.md). Normalized seed-level test and validation results are stored in `meeting5_test_results.json` and `meeting5_validation_results.json`; the script imports them from the per-seed outputs in `results/` when run with `--refresh-local-results`.
+
 ## Project structure
 
 | Path | Purpose |
@@ -245,6 +255,13 @@ The test command records the pre-test choices and refuses a different selection 
 | `meeting3_eval.py` | Validate Meeting 3 inputs, compare pools, and test selected settings |
 | `meeting4_colab.py` | Prepare Oxford trimaps and generate Meeting 4 pools in Colab |
 | `meeting4_eval.py` | Validate Meeting 4 pools, compare settings, and test selected pools |
+| `meeting5.py` | Summarize the existing test results and generation costs across Meetings 1–4 |
+| `meeting5_test_results.json` | Normalized seed-level test metrics used by the final comparison |
+| `meeting5_validation_results.json` | Normalized per-seed validation metrics for tested conditions |
+| `EXPERIMENTS.md` | Final cross-meeting comparison, recommendation, and evidence |
+| `final_comparison.png` | Plot of selected test metrics across Meetings 1–4 |
+| `final_comparison.csv` | Aggregated test results and descriptive differences between conditions |
+| `generation_costs.csv` | Selected-pool attempt counts, usable images, failures, and recorded generation times |
 | `experiment.py` | Data selection, splits, augmentation, feature extraction, training, and evaluation |
 | `make_report.py` | Report, summary statistics, and comparison figure generation |
 | `audit_results.py` | Independent checks of saved predictions, metrics, and training observations |

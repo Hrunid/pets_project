@@ -68,9 +68,7 @@ Przykłady: oryginały u góry, augmentacje poniżej.
 
 Źródła, licencja i protokół: `protocol.md` oraz `DATA_LICENSE.md`.
 
-## Autor: Wiktor Wdowczyk
-
-## Meeting 2: status realizacji
+## Meeting 2
 
 ### Zakres wykonania
 
@@ -107,7 +105,7 @@ Na podstawie wyłącznie walidacji i kontaktówek wybrano `m2-guidance-2`: uzysk
 
 To wynik eksperymentu na ustalonych splitach i z klasyfikatorem tego repozytorium; nie dowodzi ogólnej przewagi modeli ani nie jest bezpośrednio porównywalny z template'owym fine-tuningiem EfficientNet. W szczególności kontaktówki wskazują, że jakość poszczególnych syntetycznych zdjęć jest nierówna. Pełny raport, predykcje, metryki sparowane i wykresy pozostają w lokalnym, ignorowanym przez Git `results/meeting2/`. Protokół i jego ograniczenia opisuje [`protocol.md`](protocol.md).
 
-## Meeting 3: status realizacji
+## Meeting 3
 
 ### Zakres i ocena wizualna
 
@@ -152,14 +150,14 @@ Test przeprowadzono dla obu wybranych pul, baseline'u oraz porównawczej puli `m
 
 | Warunek | Recall Egyptian Mau | Macro-F1 |
 |---|---:|---:|
-| Baseline wyłącznie na danych rzeczywistych | 63.33% ± 10.80% | 84.00% ± 1.41% |
-| `m2-guidance-2` | 84.67% ± 8.69% | 86.42% ± 1.27% |
-| `m3-img2img-strength-0.3` | 71.33% ± 12.61% | 84.70% ± 1.81% |
-| `m3-ip-adapter-scale-0.7` | 69.33% ± 10.11% | 84.26% ± 1.30% |
+| Baseline wyłącznie na danych rzeczywistych | 63.33% ± 10.80% | 84.00% ± 1.40% |
+| `m2-guidance-2` | 84.67% ± 8.69% | 86.42% ± 1.25% |
+| `m3-img2img-strength-0.3` | 71.33% ± 12.61% | 84.70% ± 1.79% |
+| `m3-ip-adapter-scale-0.7` | 69.33% ± 10.11% | 84.28% ± 1.32% |
 
-W porównaniu sparowanym z baseline'em `img2img strength 0.3` poprawił średni recall o 8.00 p.p. i macro-F1 o 0.70 p.p. Recall był wyższy w każdym z pięciu splitów, a macro-F1 poprawił się w czterech i nie zmienił w jednym. `IP-Adapter scale 0.7` poprawił średni recall o 6.00 p.p. i macro-F1 o 0.26 p.p.; recall był wyższy we wszystkich splitach, natomiast macro-F1 wzrósł w trzech i spadł w dwóch.
+W porównaniu sparowanym z baseline'em `img2img strength 0.3` poprawił średni recall o 8.00 p.p. i macro-F1 o 0.70 p.p. Recall był wyższy w każdym z pięciu splitów, a macro-F1 poprawił się w czterech i nie zmienił w jednym. `IP-Adapter scale 0.7` poprawił średni recall o 6.00 p.p. i macro-F1 o 0.29 p.p.; recall był wyższy we wszystkich splitach, natomiast macro-F1 wzrósł w trzech i spadł w dwóch.
 
-Najlepszy wynik uzyskała pula porównawcza `m2-guidance-2`: względem baseline'u poprawiła recall o 21.33 p.p. i macro-F1 o 2.42 p.p. Przewaga utrzymała się nad każdą z wybranych pul Meeting 3 we wszystkich pięciu seedach. Średnio różnica względem `img2img strength 0.3` wyniosła 13.33 p.p. recall i 1.72 p.p. macro-F1, a względem `IP-Adapter scale 0.7` — 15.33 p.p. recall i 2.16 p.p. macro-F1.
+Najlepszy wynik uzyskała pula porównawcza `m2-guidance-2`: względem baseline'u poprawiła recall o 21.33 p.p. i macro-F1 o 2.43 p.p. Przewaga utrzymała się nad każdą z wybranych pul Meeting 3 we wszystkich pięciu seedach. Średnio różnica względem `img2img strength 0.3` wyniosła 13.33 p.p. recall i 1.72 p.p. macro-F1, a względem `IP-Adapter scale 0.7` — 15.33 p.p. recall i 2.14 p.p. macro-F1.
 
 W tym eksperymencie obie wybrane metody Meeting 3 poprawiły średni recall względem baseline'u, ale poprawa macro-F1 była niewielka. Żadna nie dorównała tekstowej puli `m2-guidance-2`, która osiągnęła najlepsze wyniki w obu metrykach. Test potwierdza więc ograniczoną korzyść wybranych pul Meeting 3 względem danych wyłącznie rzeczywistych, lecz nie przewagę nad porównawczą metodą Meeting 2.
 
@@ -188,16 +186,16 @@ Zgodnie z wymaganiem kursu do testu wybrano również najlepszą pulę outpaint 
 
 ### Wyniki testu końcowego
 
-Poniższe wyniki dotyczą testu końcowego na pięciu seedach, a nie metryk treningowych. Każdy podział zawierał 30 zdjęć Egyptian Mau w zbiorze testowym. Wartości dla Meeting 4 podsumowano na podstawie przekazanych wyników zaokrąglonych do trzech miejsc po przecinku.
+Poniższe wyniki dotyczą testu końcowego na pięciu seedach, a nie metryk treningowych. Każdy podział zawierał 30 zdjęć Egyptian Mau w zbiorze testowym. Wartości obliczono ponownie z per-seed plików `test_metrics.csv` w `results/meeting4/test/`.
 
 | Warunek | Mau recall | Macro-F1 |
 |---|---:|---:|
-| Baseline wyłącznie na danych rzeczywistych | 63.33% ± 10.80% | 84.00% ± 1.41% |
-| `m2-guidance-2` | 84.67% ± 8.69% | 86.42% ± 1.27% |
-| `m3-img2img-strength-0.3` | 71.33% ± 12.61% | 84.70% ± 1.81% |
-| `m3-ip-adapter-scale-0.7` | 69.33% ± 10.11% | 84.26% ± 1.30% |
-| `m4-inpaint-multiple` | 66.67% ± 13.94% | 84.00% ± 1.59% |
-| `m4-outpaint-2.0` | 65.33% ± 9.01% | 83.70% ± 1.33% |
+| Baseline wyłącznie na danych rzeczywistych | 63.33% ± 10.80% | 84.00% ± 1.40% |
+| `m2-guidance-2` | 84.67% ± 8.69% | 86.42% ± 1.25% |
+| `m3-img2img-strength-0.3` | 71.33% ± 12.61% | 84.70% ± 1.79% |
+| `m3-ip-adapter-scale-0.7` | 69.33% ± 10.11% | 84.28% ± 1.32% |
+| `m4-inpaint-multiple` | 66.67% ± 13.94% | 84.00% ± 1.61% |
+| `m4-outpaint-2.0` | 65.33% ± 9.01% | 83.70% ± 1.34% |
 
 Względem baseline'u `m4-inpaint-multiple` zwiększył średni Mau recall o 3.33 p.p., przy takim samym średnim macro-F1. Recall był wyższy w trzech seedach i równy w dwóch; macro-F1 poprawił się w jednym seedzie, był równy w dwóch i niższy w dwóch. `m4-outpaint-2.0` zwiększył średni recall o 2.00 p.p., ale obniżył macro-F1 o 0.30 p.p.; recall był wyższy w trzech seedach, równy w jednym i niższy w jednym.
 

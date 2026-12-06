@@ -1,0 +1,7 @@
+meeting,pool,attempts,usable,safety_blocked,generation_errors,generation_seconds,generation_minutes,time_note
+Meeting 1,augmentation,150,150,0,0,,,Offline transforms; elapsed time not recorded.
+Meeting 1,oversampling,0,0,0,0,0,0,No image generation; repeats existing examples.
+Meeting 2,m2-guidance-2,110,109,1,0,884.2,14.74,Sum of per-image generation times; excludes model load/download and review.
+Meeting 3,m3-img2img-strength-0.3,60,59,1,0,218.31,3.64,Sum of per-image generation times; excludes model load/download and review.
+Meeting 4,m4-inpaint-multiple,65,64,1,0,593.96,9.9,Sum of per-image generation times; excludes model load/download and review.
+Meeting 4,m4-outpaint-2.0,60,60,0,0,561.03,9.35,Sum of per-image generation times; excludes model load/download and review.
