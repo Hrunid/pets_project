@@ -6,20 +6,43 @@ The primary objective is to improve **Egyptian Mau recall** while preserving **m
 
 ## Experimental design
 
-The selected dataset contains 910 original images: 120 images for each of Abyssinian, Bengal, Birman, Bombay, Ragdoll, Russian Blue, and Siamese, and 70 images for Egyptian Mau.
+### Course protocol and current run provenance
+
+The course protocol requires the fixed course `data/split.csv` and model seeds
+`0`, `1`, `2`, `3`, and `4` for Meetings 1--5. Every later meeting must use
+the same split and exactly the same five seed indices. The scripts now expose
+`0--4` as `COURSE_SEEDS`/`SEEDS` for new runs.
+
+The retained seed-`1729`, `2718`, `31415`, `16180`, and `57721` outputs in
+this repository are legacy runs. They are preserved for provenance and must not
+be presented as direct course-protocol comparisons. They must be rerun with
+the course split and seeds before making a new cross-meeting conclusion.
+
+The course split contains 905 original images: 120 images for each of Abyssinian, Bengal, Birman, Bombay, Ragdoll, Russian Blue, and Siamese, and 65 Egyptian Mau images (15 train, 20 validation, 30 test).
+
+### Meeting 1 augmentation variants
+
+The recorded baseline uses a moderate offline transform: 85--98% crop, -15
+to +15 degrees rotation, 25% horizontal mirroring, and brightness/contrast
+each in 0.85--1.15. Meeting 1 also requires a second, deliberately changed
+augmentation setting. A stronger variant can be tested by increasing crop
+preservation (for example 75--95%) or rotation (for example -30 to +30
+degrees); keep the source schedule, 55-image budget, split, and seeds fixed.
+Record the selected variant in `EXPERIMENTS.md` together with both its
+validation and test effect.
 
 | Class group | Training images per class | Validation images per class | Test images per class |
 | --- | ---: | ---: | ---: |
 | Seven majority classes | 70 | 20 | 30 |
-| Egyptian Mau | 20 | 20 | 30 |
+| Egyptian Mau | 15 | 20 | 30 |
 
-Each iteration randomly assigns test images first, validation images second, and the remaining images to training. Three iterations use seeds `1729`, `2718`, and `31415`. Within each iteration, all conditions share the same original images and validation/test assignments.
+All runs use the official, fixed `data/split.csv` (905 images total) and course seeds `0` through `4`. The split is not regenerated per seed. The logistic-regression classifier is deterministic, so seed differences affect generated augmentation/synthetic selections, not model initialization.
 
 | Condition | Minority-class training observations | Total training observations |
 | --- | ---: | ---: |
-| Imbalanced baseline | 20 originals | 510 |
-| Oversampling | 20 originals + 50 repeated observations | 560 |
-| Augmentation | 20 originals + 50 transformed images | 560 |
+| Imbalanced baseline | 15 originals | 505 |
+| Oversampling | 15 originals + 55 repeated observations | 560 |
+| Augmentation | 15 originals + 55 transformed images | 560 |
 
 Oversampling and augmentation use the same source-image schedule. Augmentation combines random cropping, rotation, horizontal reflection, and brightness/contrast adjustments. Only training images are transformed. Validation and test sets remain balanced and unmodified.
 
@@ -69,15 +92,13 @@ python -m pip install -r requirements-features.txt
 
 ## Data preparation
 
-The original JPEG files belong in `data/selected/`, with filenames matching `data/selection.csv`. This source-and-results bundle includes the selection manifest, generated augmentations, and feature cache; the original JPEG subset is distributed separately. Place the existing image subset in this directory before running `experiment.py`.
-
-Alternatively, reconstruct the subset and features from the official dataset using the additional feature-extraction dependencies:
+With the full Oxford-IIIT Pet JPEGs in `images/`, build the course split selection and features without downloading the archive:
 
 ```text
-python experiment.py --prepare --archive ../images.tar.gz --recompute-features
+python experiment.py --prepare --images-dir images --recompute-features
 ```
 
-If the archive is absent, the script downloads it from Oxford (approximately 755 MiB). The fixed selection seed is `20261018`. The command also rebuilds the splits and augmentations and executes all nine experiments. Pretrained ResNet-18 weights are downloaded automatically into `cache/torch/` when needed.
+The command copies only the 905 filenames listed in `data/split.csv` to `data/selected/`, rebuilds the course splits and 55 classical augmentations per seed, recomputes cached features, and runs all Meeting 1 comparisons. It does not generate diffusion images. Pretrained ResNet-18 weights are downloaded automatically into `cache/torch/` when needed.
 
 ## Running the experiment
 
@@ -101,7 +122,7 @@ To regenerate splits and augmentations and recompute features:
 python experiment.py --rebuild-data --recompute-features
 ```
 
-Both commands require `requirements-features.txt`. Run `python main.py` afterwards to rerun the cached-feature experiment, update the report, and validate the results. Commands overwrite the corresponding generated outputs in `results/` and `report.md`; preserve a copy when comparing separate runs.
+Both commands require `requirements-features.txt`. Run `python main.py` afterwards to rerun the cached-feature experiment, update the report, and validate the results. Commands overwrite the corresponding generated outputs in `results/`; preserve a copy when comparing separate runs.
 
 ## Meeting 2 — Text-to-Image Generation
 
@@ -156,15 +177,15 @@ Text-to-image generation is very slow on a CPU. Use a CUDA-capable GPU or a host
 
    Do not use test results to choose or change the pool. This command evaluates only the selected pool and its matched real-only baseline, then updates `results/meeting2/report.md` and the test comparison plot.
 
-Generated images, manifests, settings, and contact sheets in `data/pools/` are included in the repository and are not ignored by Git. Other local data, feature caches, and experiment results remain ignored. A complete Meeting 2 report is written to `results/meeting2/report.md`; a summary of the completed run and visual observations is recorded in [`report.md`](report.md#meeting-2-status-realizacji).
+Generated images, manifests, settings, and contact sheets in `data/pools/` are tracked as course evidence and are not ignored by Git (only the generated `data/pools/*/images/` directories are excluded). Keep every pool: `m2-base`, `m2-guidance-2`, `m2-guidance-15`, and `m2-steps-10`, including low-quality or safety-blocked attempts. These existing pools vary guidance and step count; they do not supply a third generation setting requested in the feedback. A new setting requires another image-generation run. A complete Meeting 2 report is written to `results/meeting2/report.md`; a summary of the completed run and visual observations is recorded in [`report.md`](report.md).
 
-**Execution status (2026-11-07):** all four Stable Diffusion 1.5 pools were generated in `data/pools`: 110 attempts each, 439 usable images and one safety-blocked attempt, with no generation errors. Five paired validation splits selected `m2-guidance-2` (87.00% mean Egyptian Mau recall and 87.93% macro-F1); its contact sheet was also reviewed. On the held-out test splits, this pool scored 83.33% ± 4.08% Mau recall and 86.81% ± 1.19% macro-F1, versus 62.67% ± 9.25% and 84.13% ± 1.59% for the matched real-only baseline. These are results for this repository's frozen ResNet-18 and logistic-regression protocol, not the template's EfficientNet workflow. Detailed metrics, paired comparisons, and plots are in the local, Git-ignored `results/meeting2/` directory; see [`report.md`](report.md#meeting-2-status-realizacji) for the summary and limitations.
+**Course-protocol rerun:** existing pools were reused (no diffusion generation). On the fixed course split, seeds `0-4` selected `m2-guidance-2` from validation (85.00% ± 0.00% Mau recall; 88.56% ± 0.29% macro-F1). Its selected-pool test was 86.67% ± 2.36% recall and 87.55% ± 0.47% macro-F1, compared with the matched real-only baseline at 73.33% ± 0.00% and 85.93% ± 0.00%. This repository uses frozen ResNet-18 features and deterministic logistic regression, not the template's fine-tuned EfficientNet. The five repeated seeds vary synthetic subset selection, while the course split is fixed. Full per-seed results and plots are in `results/meeting2/`.
 
 ## Meeting 3 — Generating from Training Photos
 
-Meeting 3 explores image-conditioned generation from 15 Egyptian Mau training photos using two modes: image-to-image and IP-Adapter. The experiment sweeps four image-to-image strengths (0.3, 0.5, 0.7, 0.9) and four IP-Adapter scales (0.3, 0.5, 0.7, 1.0). Each pool has 60 attempts, with its source photo paired with each generated image in the contact sheet.
+Meeting 3 explores image-conditioned generation from Egyptian Mau training photos using two modes: image-to-image and IP-Adapter. The experiment sweeps four image-to-image strengths (0.3, 0.5, 0.7, 0.9) and four IP-Adapter scales (0.3, 0.5, 0.7, 1.0). Each pool has 60 attempts, with its source photo paired with each generated image in the contact sheet.
 
-`meeting3_colab.py` prepares a verified training-photo bundle and generates the pools in a GPU notebook. Pool settings, source identities, seeds, generation status, and contact sheets are stored under `data/pools/m3-*`. The visual assessment and experiment results are documented separately in [`report.md`](report.md#meeting-3-status-realizacji).
+`meeting3_colab.py` prepares a verified training-photo bundle and generates the pools in a GPU notebook. Pool settings, source identities, seeds, generation status, and contact sheets are stored under `data/pools/m3-*`. The visual assessment and current protocol limitations are documented in [the technical report](report.md#4-meetings-3-and-4-retained-pools-not-course-comparable).
 
 Colab does not automatically see files from your computer: mounting Drive exposes only files already stored there. The simplest setup is to copy the whole repository folder to `MyDrive/pets_project`. In particular, keep the evaluator and its inputs in this layout:
 
@@ -190,6 +211,8 @@ MyDrive/
 
 Keep each pool's images, `manifest.jsonl`, and `settings.json` together in its folder. In Colab, mount Drive and change to the project folder before running commands. The metadata check does not extract features or train models:
 
+> **Current status:** the existing pools were generated from a previous split; 14 of their 15 source photos are outside the official course training set. Do not run training or testing with them under the course protocol; the evaluator rejects this source leakage. The saved [legacy validation table](results/meeting3/validation_summary.csv), [sweep plot](results/meeting3/validation_sweeps.png), and report cover every existing Meeting 3 pool but use the old split and seeds. A valid rerun requires generating replacement pools exclusively from the official 15 Egyptian Mau training photos.
+
 ```text
 from google.colab import drive
 drive.mount('/content/drive')
@@ -203,13 +226,11 @@ After the metadata check succeeds, run feature extraction and the validation swe
 !python meeting3_eval.py train --pools-dir data/pools --device cuda
 ```
 
-All 15 generation-source photos are pinned to the training set in each of five paired splits. The validation sweep compares all Meeting 3 pools with the real-only baseline and `m2-guidance-2`; review `results/meeting3/validation/validation_summary.csv` before selecting one pool from each Meeting 3 mode. Only then run `meeting3_eval.py test` with those two selected pool names and their validation-based rationales. The test command records the selection and refuses a different follow-up selection. Feature extraction and model training require GPU; the metadata validation command does not.
-
 ## Meeting 4 — Inpainting and Outpainting
 
-Meeting 4 edits the surroundings of the same 15 fixed Egyptian Mau training photos used in Meeting 3. `meeting4_colab.py` obtains Oxford-IIIT Pet trimaps and creates four pools: one inpaint pool with a single living-room prompt, one cycling among three scene prompts, and outpaint pools at scales 1.5 and 2.0. Inpainting masks only the Oxford background label; the cat and annotated fur boundary are copied unchanged from the source. Sources with no annotated pet pixels are excluded from inpainting and recorded; the per-source attempt count is increased as needed to retain at least the 55-image training budget. Outpainting preserves the complete source photo in the center. Contact sheets show the input, editable area in red, and output.
+The current Meeting 4 pools were generated from source photos that do not all belong to the official 15-photo Egyptian Mau training set. They cannot be evaluated under the course split without leakage. A valid rerun requires regenerating the pools from eligible training photos; do not use the existing pools in the training/test commands below. `meeting4_colab.py` supports inpainting and outpainting experiments once that source set is corrected.
 
-Run the workflow in Colab with a GPU runtime. Copy the project to `MyDrive/pets_project` first; it must include `data/selected`, `data/selection.csv`, `features.npz`, and the completed Meeting 2 and 3 pools. The annotation archive is downloaded into the ignored `cache/` directory when needed.
+After preparing course-compliant source photos and replacement pools, run the workflow in Colab with a GPU runtime. Copy the project to `MyDrive/pets_project` first; it must include the official `data/split.csv`, selected training images, and the pools. The annotation archive is downloaded into the ignored `cache/` directory when needed.
 
 ```text
 from google.colab import drive
@@ -233,11 +254,11 @@ Validation compares every Meeting 4 pool with the real-only baseline, selected `
 !python meeting4_eval.py test --pools-dir data/pools --device cuda --inpaint-pool m4-inpaint-multiple --outpaint-pool m4-outpaint-1.5 --reason-inpaint "Validation and contact-sheet rationale." --reason-outpaint "Validation and contact-sheet rationale."
 ```
 
-The test command records the pre-test choices and refuses a different selection or a repeat test. Its outputs are saved under `results/meeting4/test/`. The selected prior-method comparisons and Meeting 1 results are interpreted alongside Meeting 4 in `report.md`; the Meeting 1 values come from the earlier experiment and are not recomputed on the Meeting 4 splits.
+The test command records the pre-test choices and refuses a different selection or a repeat test. Its outputs are saved under `results/meeting4/test/`. The current Meeting 4 pools use source photos outside the official training split, so they cannot be evaluated under the course protocol without regenerating them from eligible training photos; see the [technical report](report.md#4-meetings-3-and-4-retained-pools-not-course-comparable).
 
 ## Meeting 5 — Final Comparison
 
-The final course comparison uses the existing test results from Meetings 1–4; no new model training or GPU run is needed. From the project root, run:
+Do not produce the final cross-meeting comparison until Meetings 3 and 4 have valid course-split runs. Their current pools were generated using source photos outside the official training split, so they cannot be evaluated safely under this protocol without regenerating those pools. The existing final-comparison files are legacy evidence, not the course-protocol comparison.
 
 ```text
 python meeting5.py
@@ -264,6 +285,8 @@ This writes `final_comparison.csv`, `generation_costs.csv`, and `final_compariso
 | `generation_costs.csv` | Selected-pool attempt counts, usable images, failures, and recorded generation times |
 | `experiment.py` | Data selection, splits, augmentation, feature extraction, training, and evaluation |
 | `make_report.py` | Report, summary statistics, and comparison figure generation |
+| `meeting1_report.md` | Generated Polish Meeting 1-only report |
+| `report.md` | English, four-page-maximum report of current results and course-protocol limitations |
 | `audit_results.py` | Independent checks of saved predictions, metrics, and training observations |
 | `requirements.txt` | Dependencies for cached-feature experiments and analysis |
 | `requirements-features.txt` | Additional feature-extraction dependencies |
@@ -277,7 +300,6 @@ This writes `final_comparison.csv`, `generation_costs.csv`, and `final_compariso
 | `results/iteration_*/` | Predictions, confusion matrices, classifier parameters, and training observations |
 | `results/environment.json` | Provenance of the recorded feature-extraction environment |
 | `protocol.md` | Detailed experimental protocol in Polish |
-| `report.md` | Detailed results and interpretation in Polish |
 | `DATA_LICENSE.md` | Dataset attribution and image licensing information |
 
 ## Reproducibility and validation
@@ -298,3 +320,5 @@ Exact duplicate detection does not rule out near-duplicate photographs or repeat
 - [Meeting 2 assignment](https://patrykbart.faculty.wmi.amu.edu.pl/teaching/synthetic-data-generation-with-diffusion-models/meeting-2/)
 
 Image attribution and the dataset's CC BY-SA 4.0 terms are described in `DATA_LICENSE.md`. These data terms do not establish a separate license for the project source code.
+
+### Author: Wiktor Wdowczyk 502828

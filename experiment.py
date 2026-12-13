@@ -1,12 +1,13 @@
 """Oxford-IIIT Pet: reproducible paired imbalance experiment. See protocol.md."""
-from pathlib import Path
-import argparse, csv, hashlib, io, json, platform, tarfile, urllib.request
+from pathlib import Path, PurePosixPath
+import argparse, csv, hashlib, io, json, platform, tarfile
 import numpy as np
 from PIL import Image, ImageOps, ImageEnhance
 
 ROOT = Path(__file__).resolve().parent
 CLASSES = ['Abyssinian','Bengal','Birman','Bombay','Egyptian_Mau','Ragdoll','Russian_Blue','Siamese']
-SEEDS = [1729, 2718, 31415]
+COURSE_SEEDS = list(range(5))
+SEEDS = COURSE_SEEDS
 MINORITY = 4
 URL = 'https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz'
 
@@ -21,35 +22,90 @@ def csvwrite(path, rows):
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 
-def prepare(archive):
-    if not archive.exists(): urllib.request.urlretrieve(URL, archive)
-    pools={c:[] for c in CLASSES}
-    with tarfile.open(archive, mode='r|gz') as tar:
-        for m in tar:
-            name=Path(m.name).name
-            if m.isfile() and name.endswith('.jpg') and name.rsplit('_',1)[0] in pools:
-                pools[name.rsplit('_',1)[0]].append((name, tar.extractfile(m).read()))
-        rng=np.random.default_rng(20261018); rows=[]; seen=set()
-        for label,c in enumerate(CLASSES):
-            candidates=sorted(pools[c],key=lambda x:x[0])
-            count=0
-            for idx in rng.permutation(len(candidates)):
-                name,raw=candidates[idx]
-                try:
-                    im=Image.open(io.BytesIO(raw)).convert('RGB'); im.load()
-                except Exception: continue
-                pixhash=sha(str(im.size).encode()+im.tobytes())
-                if pixhash in seen: continue
-                seen.add(pixhash)
-                path=ROOT/'data'/'selected'/name
-                path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(raw)
-                rows.append(dict(path=path.relative_to(ROOT).as_posix(),label=label,breed=c,sha256=sha(raw),pixel_sha256=pixhash))
-                count+=1
-                if count==(70 if label==MINORITY else 120): break
-            assert count==(70 if label==MINORITY else 120), c
-    csvwrite(ROOT/'data'/'selection.csv',rows)
-    dump(ROOT/'data'/'selection_info.json',dict(seed=20261018,source=URL,archive_sha256=sha(archive.read_bytes()),n=len(rows)))
-    print('Selected',len(rows),flush=True)
+def prepare(archive, images_dir):
+    course_split = ROOT/'data'/'split.csv'
+    if not course_split.is_file():
+        raise FileNotFoundError("Missing official course split: data/split.csv")
+    with course_split.open(encoding='utf-8', newline='') as stream:
+        course_rows = list(csv.DictReader(stream))
+    wanted = {row['image']: row for row in course_rows}
+    wanted_names = {f"{name}.jpg" for name in wanted}
+    found = {}
+    images_dir = images_dir.resolve()
+    if images_dir.is_dir():
+        image_paths = {}
+        for path in images_dir.rglob('*.jpg'):
+            if path.stem in wanted:
+                if path.stem in image_paths:
+                    raise ValueError(f"Duplicate image basename in {images_dir}: {path.stem}")
+                image_paths[path.stem] = path
+        missing = [name for name in wanted if name not in image_paths]
+        if missing:
+            raise ValueError(f"Course split images missing from {images_dir}: {missing[:10]}")
+        source_files = ((stem, image_paths[stem].read_bytes()) for stem in wanted)
+        source_description = str(images_dir)
+        source_sha256 = None
+    else:
+        archive = archive.resolve()
+        if not archive.is_file():
+            raise FileNotFoundError(
+                f"Image directory and archive not found: {images_dir}, {archive}"
+            )
+        def archive_images():
+            with tarfile.open(archive, mode='r|gz') as tar:
+                for member in tar:
+                    name = Path(member.name).name
+                    if member.isfile() and name in wanted_names:
+                        yield name[:-4], tar.extractfile(member).read()
+        source_files = archive_images()
+        source_description = str(archive)
+        source_sha256 = sha(archive.read_bytes())
+
+    seen = set()
+    breed_to_label = {
+        'Abyssinian': 0,
+        'Bengal': 1,
+        'Birman': 2,
+        'Bombay': 3,
+        'Egyptian Mau': 4,
+        'Ragdoll': 5,
+        'Russian Blue': 6,
+        'Siamese': 7,
+    }
+    for stem, raw in source_files:
+        if stem in seen:
+            continue
+        try:
+            image = Image.open(io.BytesIO(raw)).convert('RGB')
+            image.load()
+        except Exception:
+            continue
+        seen.add(stem)
+        pixhash = sha(str(image.size).encode() + image.tobytes())
+        path = ROOT/'data'/'selected'/f"{stem}.jpg"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        breed = wanted[stem]['breed']
+        found[stem] = dict(
+            path=path.relative_to(ROOT).as_posix(),
+            label=breed_to_label[breed],
+            breed=breed,
+            sha256=sha(raw),
+            pixel_sha256=pixhash,
+        )
+    missing = [name for name in wanted if name not in found]
+    if missing:
+        raise ValueError(f"Course split images missing or unreadable: {missing[:10]}")
+    rows = [found[name] for name in wanted]
+    csvwrite(ROOT/'data'/'selection.csv', rows)
+    dump(ROOT/'data'/'selection_info.json', dict(
+        source=source_description,
+        archive_sha256=source_sha256,
+        course_split_sha256=sha(course_split.read_bytes()),
+        n=len(rows),
+        course_split='data/split.csv',
+    ))
+    print('Selected official course split:', len(rows), flush=True)
 
 def read_selection():
     with (ROOT/'data'/'selection.csv').open(encoding='utf-8', newline='') as f: rows=list(csv.DictReader(f))
@@ -57,6 +113,34 @@ def read_selection():
     return rows
 
 def make_splits(rows):
+    course_split=ROOT/'data'/'split.csv'
+    if course_split.is_file():
+        with course_split.open(encoding='utf-8',newline='') as f:
+            course_rows=list(csv.DictReader(f))
+        by_stem={PurePosixPath(r['path']).stem:r for r in rows}
+        out=[]
+        missing=[]
+        for course_row in course_rows:
+            source=by_stem.get(course_row['image'])
+            if source is None:
+                missing.append(course_row['image'])
+            else:
+                out.append(dict(**source,split=course_row['role']))
+        if missing:
+            raise ValueError(
+                f"Course split names are missing from selection.csv: {missing[:10]}. "
+                "No training can start with this mismatched selection. "
+                "Build the official course selection without diffusion generation: "
+                "python experiment.py --prepare --archive images.tar.gz "
+                "--recompute-features"
+            )
+        if len(out)!=905 or len({r['path'] for r in out})!=905:
+            raise ValueError("Course split must contain 905 unique selected images.")
+        manifests=[]
+        for seed in SEEDS:
+            manifests.append([{**r,'course_seed':seed} for r in out])
+            csvwrite(ROOT/'manifests'/f'iteration_{seed+1}.csv',out)
+        return manifests
     manifests=[]
     for iteration,seed in enumerate(SEEDS,1):
         rng=np.random.default_rng(seed); out=[]
@@ -72,7 +156,9 @@ def added_images(rows, iteration):
     # Identical source schedule for oversampling and augmentation; every source occurs 2 or 3 times.
     rng=np.random.default_rng(SEEDS[iteration-1]+100000)
     minority=[r for r in rows if r['split']=='train' and r['label']==MINORITY]
-    schedule=list(rng.permutation(20))+list(rng.permutation(20))+list(rng.permutation(20)[:10])
+    if len(minority)!=15:
+        raise ValueError(f"Course augmentation requires 15 training Egyptian Mau images, found {len(minority)}")
+    schedule=(list(rng.permutation(15))+list(rng.permutation(15))+list(rng.permutation(15))+list(rng.permutation(15)[:10]))
     added=[]
     for k,idx in enumerate(schedule):
         src=minority[idx]; im=Image.open(ROOT/src['path']).convert('RGB')
@@ -96,21 +182,23 @@ def added_images(rows, iteration):
     return added
 
 def check(rows, manifests, added):
-    assert len(rows)==910
-    assert len({r['pixel_sha256'] for r in rows})==910
+    expected_total = len(manifests[0])
+    assert expected_total == 905
+    assert len(rows)==905
+    assert len({r['pixel_sha256'] for r in rows})==905
     for r in rows: assert sha((ROOT/r['path']).read_bytes())==r['sha256']
     counts=[]
     for i,(split,extra) in enumerate(zip(manifests,added),1):
-        assert len(split)==910 and len({r['path'] for r in split})==910
+        assert len(split)==905 and len({r['path'] for r in split})==905
         groups={s:{r['path'] for r in split if r['split']==s} for s in ['train','val','test']}
         assert not (groups['train']&groups['val'] or groups['train']&groups['test'] or groups['val']&groups['test'])
-        assert len(extra)==50 and all(r['source'] in groups['train'] for r in extra)
+        assert len(extra)==55 and all(r['source'] in groups['train'] for r in extra)
         for label,c in enumerate(CLASSES):
             n={s:sum(r['split']==s and r['label']==label for r in split) for s in groups}
-            assert n==dict(train=20 if label==MINORITY else 70,val=20,test=30)
-            counts.append(dict(iteration=i,breed=c,**n,oversampling_train=70,augmentation_train=70))
+            assert n==dict(train=15 if label==MINORITY else 70,val=20,test=30)
+            counts.append(dict(iteration=i,seed=SEEDS[i-1],breed=c,**n,oversampling_train=70,augmentation_train=70))
     csvwrite(ROOT/'results'/'class_counts.csv',counts)
-    dump(ROOT/'results'/'leakage_check.json',dict(passed=True,unique_real_images=910,iterations=3,
+    dump(ROOT/'results'/'leakage_check.json',dict(passed=True,unique_real_images=905,iterations=len(manifests),seeds=SEEDS,
         note='Checks IDs, original file hashes, decoded pixel hashes and augmentation parents; near duplicates or repeated animal identities are not ruled out.'))
 
 def extract(paths, threads):
@@ -172,8 +260,8 @@ def evaluate(manifests, added, paths, X):
     return summaries
 
 def main():
-    p=argparse.ArgumentParser(description='Compare baseline, oversampling, and augmentation across three fixed data splits.');p.add_argument('--archive',type=Path,default=ROOT.parent/'images.tar.gz');p.add_argument('--prepare',action='store_true');p.add_argument('--rebuild-data',action='store_true');p.add_argument('--threads',type=int,default=4);p.add_argument('--recompute-features',action='store_true');args=p.parse_args()
-    if args.prepare or not (ROOT/'data'/'selection.csv').exists():prepare(args.archive)
+    p=argparse.ArgumentParser(description='Compare baseline, oversampling, and augmentation across three fixed data splits.');p.add_argument('--archive',type=Path,default=ROOT.parent/'images.tar.gz');p.add_argument('--images-dir',type=Path,default=ROOT/'images',help='directory containing Oxford-IIIT Pet JPEGs (used when present)');p.add_argument('--prepare',action='store_true');p.add_argument('--rebuild-data',action='store_true');p.add_argument('--threads',type=int,default=4);p.add_argument('--recompute-features',action='store_true');args=p.parse_args()
+    if args.prepare or not (ROOT/'data'/'selection.csv').exists():prepare(args.archive,args.images_dir)
     rows=read_selection()
     missing = [r['path'] for r in rows if not (ROOT / r['path']).is_file()]
     if missing:
@@ -182,7 +270,7 @@ def main():
         manifests=make_splits(rows);added=[added_images(m,i) for i,m in enumerate(manifests,1)]
     else:
         manifests=[];added=[]
-        for i in range(1,4):
+        for i in range(1,6):
             with (ROOT/'manifests'/f'iteration_{i}.csv').open(encoding='utf-8',newline='') as f:
                 part=list(csv.DictReader(f))
             for r in part:r['label']=int(r['label'])

@@ -1,5 +1,5 @@
 """Generate, compare, and test text-to-image pools for course Meeting 2."""
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import argparse
 import csv
 import hashlib
@@ -23,7 +23,8 @@ MODEL_REVISION = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
 IMAGE_COUNT = 110
 SYNTHETIC_BUDGET = 55
 IMAGE_SIZE = 512
-SEEDS = (1729, 2718, 31415, 16180, 57721)
+COURSE_SEEDS = tuple(range(5))
+SEEDS = COURSE_SEEDS
 BASE_GUIDANCE = 7.5
 BASE_STEPS = 30
 POOL_SETTINGS = {
@@ -331,6 +332,42 @@ def read_selection() -> list[dict]:
 
 def prepare_splits() -> list[list[dict]]:
     rows = read_selection()
+    course_split = ROOT / "data" / "split.csv"
+    if course_split.is_file():
+        with course_split.open(encoding="utf-8", newline="") as stream:
+            course_rows = list(csv.DictReader(stream))
+        by_stem = {PurePosixPath(row["path"]).stem: row for row in rows}
+        split = []
+        missing = []
+        for course_row in course_rows:
+            source = by_stem.get(course_row["image"])
+            if source is None:
+                missing.append(course_row["image"])
+                continue
+            split.append({**source, "split": course_row["role"]})
+        if missing:
+            raise ValueError(
+                f"Course split names are missing from selection.csv: {missing[:10]}. "
+                "No training can start with this mismatched selection. Download the "
+                "Oxford-IIIT Pet archive and rebuild the course selection without "
+                "generating diffusion images: "
+                "python experiment.py --prepare --archive images.tar.gz "
+                "--recompute-features"
+            )
+        if len(split) != 905 or len({row["path"] for row in split}) != 905:
+            raise ValueError("Course split must contain 905 unique selected images.")
+        manifests = []
+        for seed in SEEDS:
+            manifests.append([{**row, "course_seed": seed} for row in split])
+        for label in range(8):
+            counts = {
+                role: sum(row["label"] == label and row["split"] == role for row in split)
+                for role in ("train", "val", "test")
+            }
+            expected = {"train": 15 if label == 4 else 70, "val": 20, "test": 30}
+            if counts != expected:
+                raise ValueError(f"Unexpected course split counts for label {label}: {counts}")
+        return manifests
     if len(rows) != 910 or len({row["path"] for row in rows}) != 910:
         raise ValueError("Expected 910 uniquely named selected original images.")
     for row in rows:
@@ -708,18 +745,21 @@ def make_report() -> None:
         "negative prompt, and per-image seeds. Each comparison changes one setting "
         "from the base: guidance 2, guidance 15, or 10 denoising steps. Every "
         "attempt is retained in its pool manifest; only successful, unblocked "
-        "images are eligible for training.",
+        "images are eligible for training. These existing pools vary guidance and "
+        "step count only; an additional generation setting is not represented.",
         "",
         "The existing pets_project classifier is retained: frozen ImageNet ResNet-18 "
         "features and logistic regression. Each pool contributes 55 images, selected "
-        "without replacement per split. Five paired holdout seeds are evaluated; "
-        "the first three use the Meeting 1 seeds, and two additional seeds expand "
-        "validation evidence. This is not the template's EfficientNet fine-tuning "
+        "without replacement per seed. The official course split is fixed, and "
+        "seeds 0-4 select different synthetic subsets; this logistic-regression "
+        "classifier is deterministic rather than independently initialized. This "
+        "is not the template's EfficientNet fine-tuning "
         "procedure, so compare the paired runs within this repository.",
         "",
         "## Validation results",
         "",
-        "Mean ± sample standard deviation over five paired splits. Validation is used "
+        "Mean ± sample standard deviation over five course seeds on the fixed split. "
+        "Validation is used "
         "to choose a pool; test results are not used for selection.",
         "",
         "| Condition | Mau recall | Macro-F1 | Accuracy |",
@@ -760,7 +800,7 @@ def make_report() -> None:
     text.extend(
         [
             "",
-            "## Per-split paired changes from baseline",
+            "## Per-seed paired changes from baseline",
             "",
             "Positive values favor the synthetic pool. Deltas are in percentage points.",
             "",
@@ -790,7 +830,7 @@ def make_report() -> None:
                 marker="o",
                 label=labels[name],
             )
-        axis.set(title=title, xlabel="Holdout seed", ylabel="%", ylim=(0, 100))
+        axis.set(title=title, xlabel="Course seed", ylabel="%", ylim=(0, 100))
         axis.grid(alpha=0.25)
         axis.legend()
     fig.tight_layout()
@@ -882,7 +922,7 @@ def make_report() -> None:
                     marker="o",
                     label=label,
                 )
-            axis.set(title=title, xlabel="Holdout seed", ylabel="%", ylim=(0, 100))
+            axis.set(title=title, xlabel="Course seed", ylabel="%", ylim=(0, 100))
             axis.grid(alpha=0.25)
             axis.legend()
         fig.tight_layout()

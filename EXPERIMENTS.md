@@ -1,5 +1,23 @@
 # Final experiment comparison
 
+> **Course-protocol rerun status:** the current fixed-split results are Meeting 1 and Meeting 2 only. Meeting 3/4 pools were generated from photos not in the official course training split, so they cannot be included without leakage. The historical comparison below uses the previous split/seeds and is retained for provenance only; it is not the final course comparison.
+
+## Current course-protocol test results
+
+| Meeting | Condition | Seeds | Mau recall (%) | Macro-F1 (%) |
+|---|---|---:|---:|---:|
+| 1 | Real-only | 0-4 | 73.33 ± 0.00 | 85.93 ± 0.00 |
+| 1 | Oversampling | 0-4 | 76.67 ± 0.00 | 85.96 ± 0.00 |
+| 1 | Offline augmentation | 0-4 | 76.00 ± 1.49 | 86.28 ± 0.35 |
+| 2 | Real-only matched baseline | 0-4 | 73.33 ± 0.00 | 85.93 ± 0.00 |
+| 2 | Guidance 2 | 0-4 | 86.67 ± 2.36 | 87.55 ± 0.47 |
+
+Meeting 2 guidance 2 was selected on validation: 85.00% ± 0.00% recall and 88.56% ± 0.29% macro-F1. Its test result improves over its matched baseline, but this repository's frozen ResNet-18/logistic-regression classifier differs from the course template's fine-tuned EfficientNet-B0. The repeated seeds select different added observations; they are not model initializations.
+
+The course-required second Meeting 1 augmentation variant has not been run. Meetings 3 and 4 have no valid course-split results: 14/15 M3 source images and 12/13 M4 inpainting source images are outside the official training split (14/15 for outpainting). Existing generated pools are preserved but cannot be reused under the official split without data leakage. See [report.md](report.md) for pool-level failed-attempt counts, concrete visual examples, and the remaining limitations.
+
+The tables below are **legacy evidence** from the old splits/seeds and do not belong in the current course-protocol comparison.
+
 ## Question and protocol
 
 The question is whether adding synthetic Egyptian Mau training images is worth

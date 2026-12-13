@@ -70,13 +70,13 @@ def safe_pool_file(pool_dir: Path, file_name: str) -> Path:
 
 def load_selection() -> tuple[list[dict], dict[str, dict], dict[str, dict]]:
     rows = meeting2.read_selection()
-    if len(rows) != 910 or len({row["path"] for row in rows}) != 910:
-        raise ValueError("Expected 910 uniquely named selected original images.")
+    if len(rows) != 905 or len({row["path"] for row in rows}) != 905:
+        raise ValueError("Expected 905 uniquely named course-split selected images.")
     counts = {
         label: sum(row["label"] == label for row in rows)
         for label in range(8)
     }
-    if counts != {**{label: 120 for label in range(8)}, 4: 70}:
+    if counts != {**{label: 120 for label in range(8) if label != 4}, 4: 65}:
         raise ValueError(f"Unexpected selected-image class counts: {counts}")
     by_source = {
         PurePosixPath(row["path"]).stem: row
@@ -237,48 +237,37 @@ def make_splits(
     source_ids: list[str],
     by_source: dict[str, dict],
 ) -> list[list[dict]]:
+    course_split = ROOT / "data" / "split.csv"
+    if not course_split.is_file():
+        raise FileNotFoundError("Missing official course split: data/split.csv")
+    with course_split.open(encoding="utf-8", newline="") as stream:
+        course_rows = list(csv.DictReader(stream))
+    by_stem = {PurePosixPath(row["path"]).stem: row for row in rows}
+    split = []
+    missing = []
+    for course_row in course_rows:
+        source = by_stem.get(course_row["image"])
+        if source is None:
+            missing.append(course_row["image"])
+        else:
+            split.append({**source, "split": course_row["role"]})
+    if missing:
+        raise ValueError(
+            "Course split names are missing from selection.csv: "
+            f"{missing[:10]}. Build the official course selection with "
+            "python experiment.py --prepare --archive images.tar.gz "
+            "--recompute-features"
+        )
+    if len(split) != 905 or len({row["path"] for row in split}) != 905:
+        raise ValueError("Course split must contain 905 unique selected images.")
     fixed_sources = {by_source[source_id]["path"] for source_id in source_ids}
-    manifests = []
-    for seed in SEEDS:
-        rng = np.random.default_rng(seed)
-        split = []
-        for label in range(8):
-            pool = [row for row in rows if row["label"] == label]
-            if label == 4:
-                pinned = [row for row in pool if row["path"] in fixed_sources]
-                remaining = [row for row in pool if row["path"] not in fixed_sources]
-                if len(pinned) != 15 or len(remaining) != 55:
-                    raise ValueError("Could not isolate the 15 fixed Mau training sources.")
-                remaining = [remaining[int(i)] for i in rng.permutation(len(remaining))]
-                assignments = (
-                    [("train", row) for row in pinned]
-                    + [("train", row) for row in remaining[:5]]
-                    + [("val", row) for row in remaining[5:25]]
-                    + [("test", row) for row in remaining[25:]]
-                )
-            else:
-                permutation = rng.permutation(len(pool))
-                shuffled = [pool[int(index)] for index in permutation]
-                assignments = (
-                    [("test", row) for row in shuffled[:30]]
-                    + [("val", row) for row in shuffled[30:50]]
-                    + [("train", row) for row in shuffled[50:]]
-                )
-            split.extend({**row, "split": role} for role, row in assignments)
-
-        for label in range(8):
-            counts = {
-                role: sum(row["label"] == label and row["split"] == role for row in split)
-                for role in ("train", "val", "test")
-            }
-            expected = {"train": 20 if label == 4 else 70, "val": 20, "test": 30}
-            if counts != expected:
-                raise ValueError(f"Unexpected M3 split counts for label {label}: {counts}")
-        train_paths = {row["path"] for row in split if row["split"] == "train"}
-        if not fixed_sources.issubset(train_paths):
-            raise ValueError(f"Seed {seed} puts a generation source outside training.")
-        manifests.append(split)
-    return manifests
+    train_paths = {row["path"] for row in split if row["split"] == "train"}
+    if not fixed_sources.issubset(train_paths):
+        raise ValueError("A Meeting 3 generation source is outside the course training split.")
+    return [
+        [{**row, "course_seed": seed} for row in split]
+        for seed in SEEDS
+    ]
 
 
 def persist_splits(manifests: list[list[dict]]) -> None:

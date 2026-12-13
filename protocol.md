@@ -1,5 +1,23 @@
 # Protokół eksperymentu
 
+> Uwaga: szczegółowy protokół poniżej opisuje wcześniejszy wariant eksperymentu
+> na własnym podziale 910 zdjęć; nie jest to protokół kursowy. Bieżące ustawienie
+> kursowe, wyniki i ograniczenia zgodności opisano w `README.md`, `report.md` i
+> `EXPERIMENTS.md`.
+
+## Korekta zgodności z protokołem kursu
+
+Poniżej zapisano szkolny, docelowy protokół Meeting 1: 15 zdjęć Egyptian Mau
+w treningu, 20 w walidacji i 30 w teście; 70/20/30 dla pozostałych klas;
+stały plik `data/split.csv`; oraz pięć seedów modelu/podziału `0, 1, 2, 3, 4`.
+Każda metoda dodaje 55 nowych obserwacji Egyptian Mau.
+
+Warchiwizowane w tym repozytorium wyniki używały starszych seedów
+`1729, 2718, 31415, 16180, 57721` i własnego podziału zamiast pełnego
+protokolu kursowego. Są dowodem przeprowadzonych eksperymentów, ale nie są
+bezpośrednio porównywalne z nowymi przebiegami. Nowe uruchomienia muszą używać
+course split i seedów `0--4`; decyzję o puli należy nadal zapisywać przed testem.
+
 ## Pytanie i zakres
 Czy klasyczna augmentacja poprawia rozpoznawanie niedoreprezentowanej rasy Egyptian Mau względem treningu niezbalansowanego i prostego powielania obserwacji, bez pogorszenia macro-F1? To trzy kontrole z meeting-1, bez generowania dyfuzyjnego. Protokół i parametry ustalono przed odczytaniem wyników testowych.
 
