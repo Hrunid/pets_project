@@ -22,9 +22,10 @@ meeting2_features.npz
 Thumbs.db
 data/*
 !data/split.csv
+!data/augmented/
+!data/augmented/**
 !data/pools/
 !data/pools/**
-data/pools/*/images/
 results/*
 !results/meeting3/
 results/meeting3/*
