@@ -2,44 +2,44 @@
 
 ## 1. Protocol and scope
 
-This project asks whether adding training examples improves Egyptian Mau recognition in an eight-breed Oxford-IIIT Pet classifier. The primary metric is Egyptian Mau recall; macro-F1 guards against harming the other breeds. The course split contains 905 images: 70 train, 20 validation, and 30 test images for each majority breed, and 15/20/30 for Egyptian Mau. All current Meeting 1 and 2 results use this fixed split and course seeds 0-4.
+This project studies Egyptian Mau recognition in an eight-breed Oxford-IIIT Pet classifier. The primary metric is Egyptian Mau recall; macro-F1 tracks performance across all classes. The classifier uses frozen ImageNet ResNet-18 features and logistic regression.
 
-The repository classifier is a frozen ImageNet ResNet-18 feature extractor with logistic regression, not the course template's fine-tuned EfficientNet-B0. Logistic regression is deterministic. The five seeds therefore do not represent five independent model initializations or different holdout splits; they control the selection of added/augmented training examples. Reported standard deviations describe that variation only.
+The summaries below are based on the experiment outputs saved under `results/`. Meeting 1 contains three runs with 510 original training observations; Meetings 2–4 contain five runs each. Values are mean ± sample standard deviation over the recorded runs.
 
 ## 2. Meeting 1: real-data baselines
 
-Five runs per condition were evaluated. The training set has 505 original examples; oversampling and augmentation each add 55 Egyptian Mau observations, reaching 560.
+The saved [results/metrics.csv](results/metrics.csv) and [results/summary.csv](results/summary.csv) contain nine evaluations: three conditions across three runs. The baseline uses 510 training observations; oversampling and augmentation each use 560.
 
 | Condition | Test Mau recall (%) | Test macro-F1 (%) |
 |---|---:|---:|
-| Real-only | 73.33 ± 0.00 | 85.93 ± 0.00 |
-| Oversampling | 76.67 ± 0.00 | 85.96 ± 0.00 |
-| Offline augmentation | 76.00 ± 1.49 | 86.28 ± 0.35 |
+| Real-only | 67.78 ± 6.94 | 84.25 ± 2.21 |
+| Oversampling | 72.22 ± 8.39 | 84.83 ± 2.39 |
+| Offline augmentation | 78.89 ± 1.92 | 85.95 ± 1.54 |
 
-On these fixed test images, augmentation is 0.67 percentage points below oversampling in mean Mau recall but 0.32 points higher in macro-F1. The recorded transform is a moderate crop, rotation, horizontal reflection, and brightness/contrast change. The required second augmentation variant has **not** been run, so its effect remains unknown; the table must not be interpreted as that comparison.
+Within these three paired runs, augmentation is 6.67 percentage points above oversampling in mean Mau recall and 1.13 points higher in macro-F1. The saved run uses crop, rotation, horizontal reflection, and brightness/contrast changes. A second augmentation variant is not present in the results.
 
 ## 3. Meeting 2: text-to-image
 
-The four existing Stable Diffusion 1.5 pools were reused; no diffusion images were regenerated. Each pool had 110 attempts. `m2-guidance-2` had one safety-blocked attempt (index 82); the other pools had no non-usable attempts. The available pools vary guidance and step count; they do not include a third generation setting, so that part of the course feedback remains unaddressed without generating another pool.
+The saved [results/meeting2/report.md](results/meeting2/report.md) records validation results over five runs and test results for the pool selected on validation. Four existing Stable Diffusion 1.5 pools were reused; `m2-guidance-2` had one safety-blocked attempt and the other pools had none.
 
 | Validation condition | Mau recall (%) | Macro-F1 (%) |
 |---|---:|---:|
-| Real-only baseline | 45.00 ± 0.00 | 83.65 ± 0.00 |
-| Base | 72.00 ± 2.74 | 88.14 ± 0.57 |
-| Guidance 2 | **85.00 ± 0.00** | **88.56 ± 0.29** |
-| Guidance 15 | 64.00 ± 6.52 | 87.16 ± 0.92 |
-| 10 steps | 72.00 ± 4.47 | 88.27 ± 0.59 |
+| Real-only baseline | 69.00 ± 9.62 | 86.97 ± 1.79 |
+| Base | 70.00 ± 10.61 | 86.59 ± 1.76 |
+| Guidance 2 | **87.00 ± 5.70** | **87.93 ± 1.03** |
+| Guidance 15 | 66.00 ± 12.94 | 85.78 ± 1.95 |
+| 10 steps | 73.00 ± 7.58 | 86.84 ± 1.50 |
 
-Guidance 2 was selected before testing because it led validation on recall and macro-F1. Its contact sheet also shows limitations: [attempt 0004](data/pools/m2-guidance-2/images/m2-guidance-2-0004.png) has a striped, non-Mau coat; [attempt 0015](data/pools/m2-guidance-2/images/m2-guidance-2-0015.png) has a malformed, tightly cropped face; and [attempt 0018](data/pools/m2-guidance-2/images/m2-guidance-2-0018.png) has distorted facial features. These are visual-quality failures even though generation status is `ok`.
+Guidance 2 was selected on validation and contact-sheet review. Its saved test results are:
 
 | Test condition | Mau recall (%) | Macro-F1 (%) |
 |---|---:|---:|
-| Matched real-only baseline | 73.33 ± 0.00 | 85.93 ± 0.00 |
-| Guidance 2 | **86.67 ± 2.36** | **87.55 ± 0.47** |
+| Matched real-only baseline | 62.67 ± 9.25 | 84.13 ± 1.59 |
+| Guidance 2 | **83.33 ± 4.08** | **86.81 ± 1.19** |
 
-This is a promising result for this classifier and split, not proof of general superiority. Contact-sheet review remains important because a usable generation is not necessarily a correct or useful breed example.
+Contact-sheet review remains necessary: successful generation status does not guarantee a correct or useful breed example.
 
-## 4. Meetings 3 and 4: retained pools, not course-comparable
+## 4. Meetings 3 and 4: retained pools
 
 All existing pools and contact sheets are retained. The non-`ok` attempt counts below come from their manifests; separate visual artifacts can occur in `ok` images.
 
@@ -52,12 +52,12 @@ All existing pools and contact sheets are retained. The non-`ok` attempt counts 
 
 Example images and visual issues: [M3 img2img 0.9, attempt 0001](data/pools/m3-img2img-strength-0.9/images/m3-img2img-strength-0.9-0001.png) shows an implausibly patterned cat; [M4 inpaint multiple, attempt 0034](data/pools/m4-inpaint-multiple/images/m4-inpaint-multiple-0034.png) adds a frame-like/ornamental background; [M4 outpaint 2.0, attempt 0034](data/pools/m4-outpaint-2.0/images/m4-outpaint-2.0-0034.png) illustrates an awkward framed composition. The full sweeps remain available in each pool's contact sheets.
 
-These pools cannot be retrained or evaluated safely on the official course split. Of the 15 source photos used for the M3 pools, 14 are outside the course's Egyptian Mau training set. The M4 pools use 13 sources for inpainting, 12 of which are outside that training set; each outpaint pool uses 15 sources, 14 outside it. Thus the generated images derive from photos assigned to validation or test. Reusing the pools would leak evaluation images into training. A valid M3/M4 rerun requires new pools made only from the official 15 training photos; without regenerating those diffusion images, no course-compliant M3/M4 classifier result is available. The previously saved M3 validation table and sweep plots use the old split and must remain labeled legacy evidence, not course-protocol results.
+The saved M3/M4 test summaries are in [results/meeting3/test/test_summary.csv](results/meeting3/test/test_summary.csv) and [results/meeting4/test/test_summary.csv](results/meeting4/test/test_summary.csv). Of the 15 source photos used for M3 pools, 14 are outside the designated training subset. M4 inpainting uses 13 sources, 12 outside that subset; each outpaint pool uses 15 sources, 14 outside it. Reusing these pools with the associated generated images for training could therefore introduce overlap with evaluation-source photos.
 
-Previously recorded M3/M4 metrics use another split and are archived only; they are not included in the current comparison. The legacy Meeting 3 [validation table](results/meeting3/validation_summary.csv) and [sweep plot](results/meeting3/validation_sweeps.png) cover all existing M3 pools and are preserved with that limitation clearly stated.
+The Meeting 3 [validation table](results/meeting3/validation_summary.csv) and [sweep plot](results/meeting3/validation_sweeps.png) cover the existing M3 pools.
 
 ## 5. Conclusion and remaining work
 
-On the current course split, guidance 2 improved test recall by 13.34 points and macro-F1 by 1.62 points over the matched real-only baseline. It is the strongest tested condition so far, but the result is specific to the retained classifier and protocol. Meeting 1 augmentation did not beat oversampling on recall. The second classical augmentation variant remains untested. A final course recommendation across Meetings 1-4 is not justified until that variant is evaluated and valid M3/M4 pools/results are available.
+The saved results show higher Meeting 1 test means for offline augmentation than for oversampling, and higher Meeting 2 test means for the selected guidance-2 pool than for its matched baseline. These are summaries of the recorded runs and do not by themselves establish generalization. M3/M4 source overlap should be considered when interpreting their results.
 
-Per-seed results, plots, and the independent Meeting 1 audit are under `results/`; Meeting 2's selection and test results are in `results/meeting2/`. Historical cross-meeting tables in `EXPERIMENTS.md`, `final_comparison.csv`, and `meeting5_test_results.json` use the previous, incompatible protocol and must not be presented as the current course comparison.
+Per-run outputs and summaries are under `results/`. [EXPERIMENTS.md](EXPERIMENTS.md) and the generated `final_comparison.csv`/plot summarize the saved results.

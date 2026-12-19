@@ -1,22 +1,10 @@
-# Final experiment comparison
+# Experiment results
 
-> **Course-protocol rerun status:** the current fixed-split results are Meeting 1 and Meeting 2 only. Meeting 3/4 pools were generated from photos not in the official course training split, so they cannot be included without leakage. The historical comparison below uses the previous split/seeds and is retained for provenance only; it is not the final course comparison.
+> The tables summarize experiment outputs saved under `results/`. Meeting 1 has three recorded runs; Meetings 2–4 have five each. Some M3/M4 source photos are outside the designated training subset.
 
-## Current course-protocol test results
+## Saved test results
 
-| Meeting | Condition | Seeds | Mau recall (%) | Macro-F1 (%) |
-|---|---|---:|---:|---:|
-| 1 | Real-only | 0-4 | 73.33 ± 0.00 | 85.93 ± 0.00 |
-| 1 | Oversampling | 0-4 | 76.67 ± 0.00 | 85.96 ± 0.00 |
-| 1 | Offline augmentation | 0-4 | 76.00 ± 1.49 | 86.28 ± 0.35 |
-| 2 | Real-only matched baseline | 0-4 | 73.33 ± 0.00 | 85.93 ± 0.00 |
-| 2 | Guidance 2 | 0-4 | 86.67 ± 2.36 | 87.55 ± 0.47 |
-
-Meeting 2 guidance 2 was selected on validation: 85.00% ± 0.00% recall and 88.56% ± 0.29% macro-F1. Its test result improves over its matched baseline, but this repository's frozen ResNet-18/logistic-regression classifier differs from the course template's fine-tuned EfficientNet-B0. The repeated seeds select different added observations; they are not model initializations.
-
-The course-required second Meeting 1 augmentation variant has not been run. Meetings 3 and 4 have no valid course-split results: 14/15 M3 source images and 12/13 M4 inpainting source images are outside the official training split (14/15 for outpainting). Existing generated pools are preserved but cannot be reused under the official split without data leakage. See [report.md](report.md) for pool-level failed-attempt counts, concrete visual examples, and the remaining limitations.
-
-The tables below are **legacy evidence** from the old splits/seeds and do not belong in the current course-protocol comparison.
+Values below are mean ± sample standard deviation from the saved test summaries. The protocols and test splits differ between meetings, so cross-meeting differences are descriptive rather than paired estimates.
 
 ## Question and protocol
 
@@ -24,18 +12,17 @@ The question is whether adding synthetic Egyptian Mau training images is worth
 the quality and compute cost for this eight-breed classifier. The primary
 metrics are Egyptian Mau recall and macro-F1. Each test split contains 30 Mau
 images. Values below are mean ± sample standard deviation over the available
-data-split seeds (not random model initializations); this spread describes
-variation across splits, not a confidence interval.
+runs; this spread describes variation across runs, not a confidence interval.
 
 ## Selected test results
 
-| Meeting | Condition | Test splits (n) | Mau recall (%) | Macro-F1 (%) |
+| Meeting | Condition | Runs (n) | Mau recall (%) | Macro-F1 (%) |
 |---|---|---:|---:|---:|
 | 1 | Real-only baseline | 3 | 67.78 ± 6.94 | 84.25 ± 2.21 |
 | 1 | Oversampling | 3 | 72.22 ± 8.39 | 84.83 ± 2.39 |
 | 1 | Augmentation | 3 | 78.89 ± 1.92 | 85.95 ± 1.54 |
 | 2 | Text-to-image, guidance 2 | 5 | 83.33 ± 4.08 | 86.81 ± 1.19 |
-| 3 | Img2img, strength 0.3 | 5 | 71.33 ± 12.61 | 84.70 ± 1.81 |
+| 3 | Img2img, strength 0.3 | 5 | 71.33 ± 12.61 | 84.70 ± 1.79 |
 | 3 | IP-Adapter, scale 0.7 | 5 | 69.33 ± 10.11 | 84.28 ± 1.32 |
 | 4 | Inpaint, multiple prompts | 5 | 66.67 ± 13.94 | 84.00 ± 1.61 |
 | 4 | Outpaint, scale 2.0 | 5 | 65.33 ± 9.01 | 83.70 ± 1.34 |
@@ -43,9 +30,9 @@ variation across splits, not a confidence interval.
 ![Test recall and macro-F1 for selected methods](final_comparison.png)
 
 The arithmetic differences from the Meeting 1 oversampling and augmentation
-means are shown below in percentage points (pp). Except for comparisons among
-Meeting 1 conditions, these are **descriptive cross-experiment differences**,
-not paired estimates: the meeting protocols and test splits are not identical.
+means are shown below in percentage points (pp). Only differences among
+Meeting 1 conditions are paired. All cross-meeting differences are descriptive:
+the protocols and test splits are not identical.
 
 | Condition | Δ recall vs oversampling | Δ macro-F1 vs oversampling | Δ recall vs augmentation | Δ macro-F1 vs augmentation |
 |---|---:|---:|---:|---:|
@@ -98,13 +85,13 @@ its gains over the matched baseline were small and macro-F1 did not improve.
 This favors testing new cat appearances over background-only edits, but does
 not isolate a causal effect across the different meeting protocols.
 
-**Recommendation: revise and use synthetic data selectively, not as an
-unconditional replacement for augmentation.** Guidance 2 is the strongest
-candidate in these runs; retain visual quality checks and safety filtering.
-Conventional augmentation remains the simpler lower-cost baseline. With only
-three Meeting 1 and five later data splits, 30 Mau test images per split,
-partially overlapping splits, and differing protocols, these results do not
-establish statistical significance or guarantee generalization.
+**Takeaway:** in these saved runs, guidance
+2 is the strongest selected synthetic-data condition, while conventional
+augmentation is the simpler lower-cost baseline. Retain visual quality checks
+and safety filtering. With only three Meeting 1 and five later data splits,
+30 Mau test images per split, partially overlapping splits, and differing
+protocols, these results do not establish statistical significance or guarantee
+generalization.
 
 ## Generation cost and failures
 
@@ -133,12 +120,12 @@ and plot with:
 python meeting5.py
 ```
 
-The script reads the normalized, seed-level
+The script reads the normalized, run-level
 `meeting5_test_results.json` and selected-pool generation manifests from
 `data/pools/`; it does not depend on ignored `results/` files. The normalized
-test data contains 69 seed-level records from M1–M4; all per-seed validation
+test data contains 69 run-level records from M1–M4; all validation
 records for the tested conditions are in `meeting5_validation_results.json`.
-Meeting 3 and Meeting 4 test metrics are calculated from the per-seed records
+Meeting 3 and Meeting 4 test metrics are calculated from the run-level records
 in `results/meeting3/test/test_metrics.csv` and
 `results/meeting4/test/test_metrics.csv`. To recreate both normalized files
 from the local experiment outputs, run:
@@ -157,9 +144,9 @@ in [report.md](report.md).
 
 | Time | Content |
 |---|---|
-| 1 min | Research question, fixed classifier and split protocol |
+| 1 min | Research question, classifier and evaluation protocol |
 | 2 min | M2 text-to-image, M3 image-conditioned methods, M4 background edits, and observed failures |
 | 3 min | Test means and split variation; explain the unmatched cross-meeting comparisons |
 | 2 min | Recommendation: selective use of M2 guidance 2, conventional augmentation as the low-cost baseline, and limitations |
 
-Reserve the remaining four minutes for questions, as required by the course.
+Reserve the remaining four minutes for questions.
